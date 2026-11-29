@@ -519,22 +519,22 @@
     "message": "노이즈 없음: 일시 중지"
   },
   "popupPause": {
-    "message": "Pause cleaning"
+    "message": "정리 일시 중지"
   },
   "pause5": {
-    "message": "5 min"
+    "message": "5분"
   },
   "pause15": {
-    "message": "15 min"
+    "message": "15분"
   },
   "pause60": {
-    "message": "1 h"
+    "message": "1시간"
   },
   "pauseReprendre": {
-    "message": "Resume"
+    "message": "다시 시작"
   },
   "pauseJusqua": {
-    "message": "Paused until $time$",
+    "message": "$time$까지 일시 중지",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -542,7 +542,7 @@
     }
   },
   "titrePauseJusqua": {
-    "message": "No Noise: paused until $time$",
+    "message": "No Noise: $time$까지 일시 중지",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -550,28 +550,28 @@
     }
   },
   "packsLabel": {
-    "message": "Add a pack:"
+    "message": "팩 추가:"
   },
   "packSocial": {
-    "message": "Social"
+    "message": "소셜"
   },
   "packGoogle": {
     "message": "Google"
   },
   "packShopping": {
-    "message": "Shopping"
+    "message": "쇼핑"
   },
   "packNews": {
-    "message": "News"
+    "message": "뉴스"
   },
   "packNoteShopping": {
-    "message": "Shopping"
+    "message": "쇼핑"
   },
   "packNoteNews": {
-    "message": "News"
+    "message": "뉴스"
   },
   "packsAdded": {
-    "message": "$count$ rule(s) added.",
+    "message": "규칙 $count$개가 추가되었습니다.",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -579,13 +579,13 @@
     }
   },
   "packsAlready": {
-    "message": "All rules from this pack are already present."
+    "message": "이 팩의 모든 규칙이 이미 있습니다."
   },
   "optSyncSettings": {
-    "message": "Sync settings (Firefox Sync)"
+    "message": "설정 동기화 (Firefox Sync)"
   },
   "optSyncSettingsHint": {
-    "message": "Rules stay on this device; toggles follow your account"
+    "message": "규칙은 이 기기에 남고, 스위치는 계정을 따릅니다"
   },
   "nouveautesTitre": {
     "message": "No Noise $version$",
@@ -596,33 +596,33 @@
     }
   },
   "nouveautesQuoiDeNeuf": {
-    "message": "What's new"
+    "message": "새로운 기능"
   },
   "nouveautesDemarrer": {
-    "message": "Get started"
+    "message": "시작하기"
   },
   "nouveautesDemarrerTexte": {
-    "message": "Scan your history to find noisy domains, or add a ready-made rule pack."
+    "message": "기록을 검사해 시끄러운 도메인을 찾거나 준비된 규칙 팩을 추가하세요."
   },
   "nouveautesPoint1": {
-    "message": "Timed pause (5 / 15 / 60 min) from the toolbar popup."
+    "message": "툴바 팝업에서 시간 제한 일시 중지(5 / 15 / 60분)."
   },
   "nouveautesPoint2": {
-    "message": "Ready-made rule packs: social, Google, shopping, news."
+    "message": "준비된 규칙 팩: 소셜, Google, 쇼핑, 뉴스."
   },
   "nouveautesPoint3": {
-    "message": "Optional Firefox Sync for settings (rules stay local)."
+    "message": "선택적 설정 동기화(규칙은 로컬 유지)."
   },
   "nouveautesPoint4": {
-    "message": "Dry-run still lets you preview deletions safely."
+    "message": "시뮬레이션 모드로 삭제를 안전하게 미리 볼 수 있습니다."
   },
   "langue": {
     "message": "ko"
   },
   "saveRules": {
-    "message": "Save"
+    "message": "저장"
   },
   "rulesUnsaved": {
-    "message": "Unsaved changes"
+    "message": "저장되지 않은 변경 사항"
   }
 }

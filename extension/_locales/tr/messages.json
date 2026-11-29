@@ -519,22 +519,22 @@
     "message": "Gürültüsüz: duraklatıldı"
   },
   "popupPause": {
-    "message": "Pause cleaning"
+    "message": "Temizlemeyi duraklat"
   },
   "pause5": {
-    "message": "5 min"
+    "message": "5 dk"
   },
   "pause15": {
-    "message": "15 min"
+    "message": "15 dk"
   },
   "pause60": {
-    "message": "1 h"
+    "message": "1 sa"
   },
   "pauseReprendre": {
-    "message": "Resume"
+    "message": "Sürdür"
   },
   "pauseJusqua": {
-    "message": "Paused until $time$",
+    "message": "$time$ tarihine kadar duraklatıldı",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -542,7 +542,7 @@
     }
   },
   "titrePauseJusqua": {
-    "message": "No Noise: paused until $time$",
+    "message": "No Noise: $time$ tarihine kadar duraklatıldı",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -550,28 +550,28 @@
     }
   },
   "packsLabel": {
-    "message": "Add a pack:"
+    "message": "Paket ekle:"
   },
   "packSocial": {
-    "message": "Social"
+    "message": "Sosyal"
   },
   "packGoogle": {
     "message": "Google"
   },
   "packShopping": {
-    "message": "Shopping"
+    "message": "Alışveriş"
   },
   "packNews": {
-    "message": "News"
+    "message": "Haberler"
   },
   "packNoteShopping": {
-    "message": "Shopping"
+    "message": "Alışveriş"
   },
   "packNoteNews": {
-    "message": "News"
+    "message": "Haberler"
   },
   "packsAdded": {
-    "message": "$count$ rule(s) added.",
+    "message": "$count$ kural eklendi.",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -579,13 +579,13 @@
     }
   },
   "packsAlready": {
-    "message": "All rules from this pack are already present."
+    "message": "Bu paketin tüm kuralları zaten mevcut."
   },
   "optSyncSettings": {
-    "message": "Sync settings (Firefox Sync)"
+    "message": "Ayarları eşitle (Firefox Sync)"
   },
   "optSyncSettingsHint": {
-    "message": "Rules stay on this device; toggles follow your account"
+    "message": "Kurallar bu cihazda kalır; anahtarlar hesabı izler"
   },
   "nouveautesTitre": {
     "message": "No Noise $version$",
@@ -596,33 +596,33 @@
     }
   },
   "nouveautesQuoiDeNeuf": {
-    "message": "What's new"
+    "message": "Yenilikler"
   },
   "nouveautesDemarrer": {
-    "message": "Get started"
+    "message": "Başlarken"
   },
   "nouveautesDemarrerTexte": {
-    "message": "Scan your history to find noisy domains, or add a ready-made rule pack."
+    "message": "Gürültülü alan adlarını bulmak için geçmişi tarayın veya hazır bir kural paketi ekleyin."
   },
   "nouveautesPoint1": {
-    "message": "Timed pause (5 / 15 / 60 min) from the toolbar popup."
+    "message": "Araç çubuğu açılır penceresinden zamanlı duraklatma (5 / 15 / 60 dk)."
   },
   "nouveautesPoint2": {
-    "message": "Ready-made rule packs: social, Google, shopping, news."
+    "message": "Hazır kural paketleri: sosyal, Google, alışveriş, haberler."
   },
   "nouveautesPoint3": {
-    "message": "Optional Firefox Sync for settings (rules stay local)."
+    "message": "İsteğe bağlı ayar eşitleme (kurallar yerel kalır)."
   },
   "nouveautesPoint4": {
-    "message": "Dry-run still lets you preview deletions safely."
+    "message": "Simülasyon modu silmeleri güvenle önizlemeye devam eder."
   },
   "langue": {
     "message": "tr"
   },
   "saveRules": {
-    "message": "Save"
+    "message": "Kaydet"
   },
   "rulesUnsaved": {
-    "message": "Unsaved changes"
+    "message": "Kaydedilmemiş değişiklikler"
   }
 }

@@ -519,22 +519,22 @@
     "message": "بلا ضوضاء: متوقف"
   },
   "popupPause": {
-    "message": "Pause cleaning"
+    "message": "إيقاف التنظيف مؤقتًا"
   },
   "pause5": {
-    "message": "5 min"
+    "message": "5 د"
   },
   "pause15": {
-    "message": "15 min"
+    "message": "15 د"
   },
   "pause60": {
-    "message": "1 h"
+    "message": "1 س"
   },
   "pauseReprendre": {
-    "message": "Resume"
+    "message": "استئناف"
   },
   "pauseJusqua": {
-    "message": "Paused until $time$",
+    "message": "متوقف حتى $time$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -542,7 +542,7 @@
     }
   },
   "titrePauseJusqua": {
-    "message": "No Noise: paused until $time$",
+    "message": "No Noise: متوقف حتى $time$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -550,28 +550,28 @@
     }
   },
   "packsLabel": {
-    "message": "Add a pack:"
+    "message": "إضافة حزمة:"
   },
   "packSocial": {
-    "message": "Social"
+    "message": "اجتماعي"
   },
   "packGoogle": {
     "message": "Google"
   },
   "packShopping": {
-    "message": "Shopping"
+    "message": "تسوق"
   },
   "packNews": {
-    "message": "News"
+    "message": "أخبار"
   },
   "packNoteShopping": {
-    "message": "Shopping"
+    "message": "تسوق"
   },
   "packNoteNews": {
-    "message": "News"
+    "message": "أخبار"
   },
   "packsAdded": {
-    "message": "$count$ rule(s) added.",
+    "message": "تمت إضافة $count$ قاعدة.",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -579,13 +579,13 @@
     }
   },
   "packsAlready": {
-    "message": "All rules from this pack are already present."
+    "message": "كل قواعد هذه الحزمة موجودة بالفعل."
   },
   "optSyncSettings": {
-    "message": "Sync settings (Firefox Sync)"
+    "message": "مزامنة الإعدادات (Firefox Sync)"
   },
   "optSyncSettingsHint": {
-    "message": "Rules stay on this device; toggles follow your account"
+    "message": "تبقى القواعد على هذا الجهاز؛ المفاتيح تتبع الحساب"
   },
   "nouveautesTitre": {
     "message": "No Noise $version$",
@@ -596,33 +596,33 @@
     }
   },
   "nouveautesQuoiDeNeuf": {
-    "message": "What's new"
+    "message": "ما الجديد"
   },
   "nouveautesDemarrer": {
-    "message": "Get started"
+    "message": "البدء"
   },
   "nouveautesDemarrerTexte": {
-    "message": "Scan your history to find noisy domains, or add a ready-made rule pack."
+    "message": "افحص السجل للعثور على النطاقات المزعجة، أو أضف حزمة قواعد جاهزة."
   },
   "nouveautesPoint1": {
-    "message": "Timed pause (5 / 15 / 60 min) from the toolbar popup."
+    "message": "إيقاف مؤقت موقوت (5 / 15 / 60 د) من النافذة المنبثقة."
   },
   "nouveautesPoint2": {
-    "message": "Ready-made rule packs: social, Google, shopping, news."
+    "message": "حزم قواعد جاهزة: اجتماعي، Google، تسوق، أخبار."
   },
   "nouveautesPoint3": {
-    "message": "Optional Firefox Sync for settings (rules stay local)."
+    "message": "مزامنة اختيارية للإعدادات (القواعد تبقى محلية)."
   },
   "nouveautesPoint4": {
-    "message": "Dry-run still lets you preview deletions safely."
+    "message": "وضع المحاكاة ما زال يسمح بمعاينة الحذف بأمان."
   },
   "langue": {
     "message": "ar"
   },
   "saveRules": {
-    "message": "Save"
+    "message": "حفظ"
   },
   "rulesUnsaved": {
-    "message": "Unsaved changes"
+    "message": "تغييرات غير محفوظة"
   }
 }

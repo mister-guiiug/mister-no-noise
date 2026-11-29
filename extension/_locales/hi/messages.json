@@ -519,22 +519,22 @@
     "message": "बिना शोर: रुका हुआ"
   },
   "popupPause": {
-    "message": "Pause cleaning"
+    "message": "सफ़ाई रोकें"
   },
   "pause5": {
-    "message": "5 min"
+    "message": "5 मि"
   },
   "pause15": {
-    "message": "15 min"
+    "message": "15 मि"
   },
   "pause60": {
-    "message": "1 h"
+    "message": "1 घं"
   },
   "pauseReprendre": {
-    "message": "Resume"
+    "message": "फिर से शुरू"
   },
   "pauseJusqua": {
-    "message": "Paused until $time$",
+    "message": "$time$ तक रोका गया",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -542,7 +542,7 @@
     }
   },
   "titrePauseJusqua": {
-    "message": "No Noise: paused until $time$",
+    "message": "No Noise: $time$ तक रोका गया",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -550,28 +550,28 @@
     }
   },
   "packsLabel": {
-    "message": "Add a pack:"
+    "message": "पैक जोड़ें:"
   },
   "packSocial": {
-    "message": "Social"
+    "message": "सोशल"
   },
   "packGoogle": {
     "message": "Google"
   },
   "packShopping": {
-    "message": "Shopping"
+    "message": "खरीदारी"
   },
   "packNews": {
-    "message": "News"
+    "message": "समाचार"
   },
   "packNoteShopping": {
-    "message": "Shopping"
+    "message": "खरीदारी"
   },
   "packNoteNews": {
-    "message": "News"
+    "message": "समाचार"
   },
   "packsAdded": {
-    "message": "$count$ rule(s) added.",
+    "message": "$count$ नियम जोड़े गए।",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -579,13 +579,13 @@
     }
   },
   "packsAlready": {
-    "message": "All rules from this pack are already present."
+    "message": "इस पैक के सभी नियम पहले से मौजूद हैं।"
   },
   "optSyncSettings": {
-    "message": "Sync settings (Firefox Sync)"
+    "message": "सेटिंग सिंक करें (Firefox Sync)"
   },
   "optSyncSettingsHint": {
-    "message": "Rules stay on this device; toggles follow your account"
+    "message": "नियम इस डिवाइस पर रहते हैं; स्विच खाते का अनुसरण करते हैं"
   },
   "nouveautesTitre": {
     "message": "No Noise $version$",
@@ -596,33 +596,33 @@
     }
   },
   "nouveautesQuoiDeNeuf": {
-    "message": "What's new"
+    "message": "नया क्या है"
   },
   "nouveautesDemarrer": {
-    "message": "Get started"
+    "message": "शुरू करें"
   },
   "nouveautesDemarrerTexte": {
-    "message": "Scan your history to find noisy domains, or add a ready-made rule pack."
+    "message": "शोर वाले डोमेन खोजने के लिए इतिहास स्कैन करें, या तैयार नियम पैक जोड़ें।"
   },
   "nouveautesPoint1": {
-    "message": "Timed pause (5 / 15 / 60 min) from the toolbar popup."
+    "message": "टूलबार पॉपअप से समयबद्ध विराम (5 / 15 / 60 मि)।"
   },
   "nouveautesPoint2": {
-    "message": "Ready-made rule packs: social, Google, shopping, news."
+    "message": "तैयार नियम पैक: सोशल, Google, खरीदारी, समाचार।"
   },
   "nouveautesPoint3": {
-    "message": "Optional Firefox Sync for settings (rules stay local)."
+    "message": "वैकल्पिक सेटिंग सिंक (नियम स्थानीय रहते हैं)।"
   },
   "nouveautesPoint4": {
-    "message": "Dry-run still lets you preview deletions safely."
+    "message": "सिमुलेशन मोड अब भी सुरक्षित रूप से हटाने का पूर्वावलोकन देता है।"
   },
   "langue": {
     "message": "hi"
   },
   "saveRules": {
-    "message": "Save"
+    "message": "सहेजें"
   },
   "rulesUnsaved": {
-    "message": "Unsaved changes"
+    "message": "न सहेजे गए बदलाव"
   }
 }
