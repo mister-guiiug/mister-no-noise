@@ -519,7 +519,7 @@
     "message": "Bez szumu: wstrzymane"
   },
   "popupPause": {
-    "message": "Pause cleaning"
+    "message": "Wstrzymaj czyszczenie"
   },
   "pause5": {
     "message": "5 min"
@@ -528,13 +528,13 @@
     "message": "15 min"
   },
   "pause60": {
-    "message": "1 h"
+    "message": "1 godz."
   },
   "pauseReprendre": {
-    "message": "Resume"
+    "message": "Wznów"
   },
   "pauseJusqua": {
-    "message": "Paused until $time$",
+    "message": "Wstrzymane do $time$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -542,7 +542,7 @@
     }
   },
   "titrePauseJusqua": {
-    "message": "No Noise: paused until $time$",
+    "message": "No Noise: wstrzymane do $time$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -550,7 +550,7 @@
     }
   },
   "packsLabel": {
-    "message": "Add a pack:"
+    "message": "Dodaj pakiet:"
   },
   "packSocial": {
     "message": "Social"
@@ -559,19 +559,19 @@
     "message": "Google"
   },
   "packShopping": {
-    "message": "Shopping"
+    "message": "Zakupy"
   },
   "packNews": {
-    "message": "News"
+    "message": "Wiadomości"
   },
   "packNoteShopping": {
-    "message": "Shopping"
+    "message": "Zakupy"
   },
   "packNoteNews": {
-    "message": "News"
+    "message": "Wiadomości"
   },
   "packsAdded": {
-    "message": "$count$ rule(s) added.",
+    "message": "Dodano $count$ reguł(y).",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -579,13 +579,13 @@
     }
   },
   "packsAlready": {
-    "message": "All rules from this pack are already present."
+    "message": "Wszystkie reguły tego pakietu już istnieją."
   },
   "optSyncSettings": {
-    "message": "Sync settings (Firefox Sync)"
+    "message": "Synchronizuj ustawienia (Firefox Sync)"
   },
   "optSyncSettingsHint": {
-    "message": "Rules stay on this device; toggles follow your account"
+    "message": "Reguły zostają na tym urządzeniu; przełączniki podążają za kontem"
   },
   "nouveautesTitre": {
     "message": "No Noise $version$",
@@ -596,33 +596,33 @@
     }
   },
   "nouveautesQuoiDeNeuf": {
-    "message": "What's new"
+    "message": "Nowości"
   },
   "nouveautesDemarrer": {
-    "message": "Get started"
+    "message": "Na start"
   },
   "nouveautesDemarrerTexte": {
-    "message": "Scan your history to find noisy domains, or add a ready-made rule pack."
+    "message": "Przeskanuj historię w poszukiwaniu głośnych domen albo dodaj gotowy pakiet reguł."
   },
   "nouveautesPoint1": {
-    "message": "Timed pause (5 / 15 / 60 min) from the toolbar popup."
+    "message": "Pauza czasowa (5 / 15 / 60 min) z okna popup."
   },
   "nouveautesPoint2": {
-    "message": "Ready-made rule packs: social, Google, shopping, news."
+    "message": "Pakiety reguł: social, Google, zakupy, wiadomości."
   },
   "nouveautesPoint3": {
-    "message": "Optional Firefox Sync for settings (rules stay local)."
+    "message": "Opcjonalna synchronizacja ustawień (reguły lokalne)."
   },
   "nouveautesPoint4": {
-    "message": "Dry-run still lets you preview deletions safely."
+    "message": "Tryb symulacji nadal pozwala bezpiecznie podglądać usunięcia."
   },
   "langue": {
     "message": "pl"
   },
   "saveRules": {
-    "message": "Save"
+    "message": "Zapisz"
   },
   "rulesUnsaved": {
-    "message": "Unsaved changes"
+    "message": "Niezapisane zmiany"
   }
 }

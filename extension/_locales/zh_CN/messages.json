@@ -519,22 +519,22 @@
     "message": "无噪音：已暂停"
   },
   "popupPause": {
-    "message": "Pause cleaning"
+    "message": "暂停清理"
   },
   "pause5": {
-    "message": "5 min"
+    "message": "5 分钟"
   },
   "pause15": {
-    "message": "15 min"
+    "message": "15 分钟"
   },
   "pause60": {
-    "message": "1 h"
+    "message": "1 小时"
   },
   "pauseReprendre": {
-    "message": "Resume"
+    "message": "继续"
   },
   "pauseJusqua": {
-    "message": "Paused until $time$",
+    "message": "暂停至 $time$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -542,7 +542,7 @@
     }
   },
   "titrePauseJusqua": {
-    "message": "No Noise: paused until $time$",
+    "message": "No Noise：暂停至 $time$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -550,28 +550,28 @@
     }
   },
   "packsLabel": {
-    "message": "Add a pack:"
+    "message": "添加规则包："
   },
   "packSocial": {
-    "message": "Social"
+    "message": "社交"
   },
   "packGoogle": {
     "message": "Google"
   },
   "packShopping": {
-    "message": "Shopping"
+    "message": "购物"
   },
   "packNews": {
-    "message": "News"
+    "message": "新闻"
   },
   "packNoteShopping": {
-    "message": "Shopping"
+    "message": "购物"
   },
   "packNoteNews": {
-    "message": "News"
+    "message": "新闻"
   },
   "packsAdded": {
-    "message": "$count$ rule(s) added.",
+    "message": "已添加 $count$ 条规则。",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -579,13 +579,13 @@
     }
   },
   "packsAlready": {
-    "message": "All rules from this pack are already present."
+    "message": "此规则包中的规则均已存在。"
   },
   "optSyncSettings": {
-    "message": "Sync settings (Firefox Sync)"
+    "message": "同步设置（Firefox Sync）"
   },
   "optSyncSettingsHint": {
-    "message": "Rules stay on this device; toggles follow your account"
+    "message": "规则保留在本设备；开关跟随账户"
   },
   "nouveautesTitre": {
     "message": "No Noise $version$",
@@ -596,33 +596,33 @@
     }
   },
   "nouveautesQuoiDeNeuf": {
-    "message": "What's new"
+    "message": "新功能"
   },
   "nouveautesDemarrer": {
-    "message": "Get started"
+    "message": "开始使用"
   },
   "nouveautesDemarrerTexte": {
-    "message": "Scan your history to find noisy domains, or add a ready-made rule pack."
+    "message": "扫描历史记录以查找嘈杂域名，或添加现成的规则包。"
   },
   "nouveautesPoint1": {
-    "message": "Timed pause (5 / 15 / 60 min) from the toolbar popup."
+    "message": "工具栏弹出窗口中的定时暂停（5 / 15 / 60 分钟）。"
   },
   "nouveautesPoint2": {
-    "message": "Ready-made rule packs: social, Google, shopping, news."
+    "message": "现成规则包：社交、Google、购物、新闻。"
   },
   "nouveautesPoint3": {
-    "message": "Optional Firefox Sync for settings (rules stay local)."
+    "message": "可选同步设置（规则仍在本地）。"
   },
   "nouveautesPoint4": {
-    "message": "Dry-run still lets you preview deletions safely."
+    "message": "模拟模式仍可安全预览删除。"
   },
   "langue": {
     "message": "zh-CN"
   },
   "saveRules": {
-    "message": "Save"
+    "message": "保存"
   },
   "rulesUnsaved": {
-    "message": "Unsaved changes"
+    "message": "未保存的更改"
   }
 }

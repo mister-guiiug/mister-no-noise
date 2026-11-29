@@ -519,22 +519,22 @@
     "message": "Без шума: на паузе"
   },
   "popupPause": {
-    "message": "Pause cleaning"
+    "message": "Приостановить очистку"
   },
   "pause5": {
-    "message": "5 min"
+    "message": "5 мин"
   },
   "pause15": {
-    "message": "15 min"
+    "message": "15 мин"
   },
   "pause60": {
-    "message": "1 h"
+    "message": "1 ч"
   },
   "pauseReprendre": {
-    "message": "Resume"
+    "message": "Возобновить"
   },
   "pauseJusqua": {
-    "message": "Paused until $time$",
+    "message": "Пауза до $time$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -542,7 +542,7 @@
     }
   },
   "titrePauseJusqua": {
-    "message": "No Noise: paused until $time$",
+    "message": "No Noise: пауза до $time$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -550,28 +550,28 @@
     }
   },
   "packsLabel": {
-    "message": "Add a pack:"
+    "message": "Добавить набор:"
   },
   "packSocial": {
-    "message": "Social"
+    "message": "Соцсети"
   },
   "packGoogle": {
     "message": "Google"
   },
   "packShopping": {
-    "message": "Shopping"
+    "message": "Покупки"
   },
   "packNews": {
-    "message": "News"
+    "message": "Новости"
   },
   "packNoteShopping": {
-    "message": "Shopping"
+    "message": "Покупки"
   },
   "packNoteNews": {
-    "message": "News"
+    "message": "Новости"
   },
   "packsAdded": {
-    "message": "$count$ rule(s) added.",
+    "message": "Добавлено правил: $count$.",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -579,13 +579,13 @@
     }
   },
   "packsAlready": {
-    "message": "All rules from this pack are already present."
+    "message": "Все правила этого набора уже есть."
   },
   "optSyncSettings": {
-    "message": "Sync settings (Firefox Sync)"
+    "message": "Синхронизировать настройки (Firefox Sync)"
   },
   "optSyncSettingsHint": {
-    "message": "Rules stay on this device; toggles follow your account"
+    "message": "Правила остаются на устройстве; переключатели следуют за аккаунтом"
   },
   "nouveautesTitre": {
     "message": "No Noise $version$",
@@ -596,33 +596,33 @@
     }
   },
   "nouveautesQuoiDeNeuf": {
-    "message": "What's new"
+    "message": "Что нового"
   },
   "nouveautesDemarrer": {
-    "message": "Get started"
+    "message": "С чего начать"
   },
   "nouveautesDemarrerTexte": {
-    "message": "Scan your history to find noisy domains, or add a ready-made rule pack."
+    "message": "Просканируйте историю, чтобы найти шумные домены, или добавьте готовый набор правил."
   },
   "nouveautesPoint1": {
-    "message": "Timed pause (5 / 15 / 60 min) from the toolbar popup."
+    "message": "Пауза на время (5 / 15 / 60 мин) из всплывающего окна."
   },
   "nouveautesPoint2": {
-    "message": "Ready-made rule packs: social, Google, shopping, news."
+    "message": "Наборы правил: соцсети, Google, покупки, новости."
   },
   "nouveautesPoint3": {
-    "message": "Optional Firefox Sync for settings (rules stay local)."
+    "message": "Опциональная синхронизация настроек (правила локальны)."
   },
   "nouveautesPoint4": {
-    "message": "Dry-run still lets you preview deletions safely."
+    "message": "Режим симуляции по-прежнему позволяет безопасно просматривать удаления."
   },
   "langue": {
     "message": "ru"
   },
   "saveRules": {
-    "message": "Save"
+    "message": "Сохранить"
   },
   "rulesUnsaved": {
-    "message": "Unsaved changes"
+    "message": "Несохранённые изменения"
   }
 }

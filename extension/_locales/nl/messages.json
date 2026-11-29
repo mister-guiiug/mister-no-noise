@@ -519,7 +519,7 @@
     "message": "Zonder ruis: gepauzeerd"
   },
   "popupPause": {
-    "message": "Pause cleaning"
+    "message": "Opschonen pauzeren"
   },
   "pause5": {
     "message": "5 min"
@@ -528,13 +528,13 @@
     "message": "15 min"
   },
   "pause60": {
-    "message": "1 h"
+    "message": "1 u"
   },
   "pauseReprendre": {
-    "message": "Resume"
+    "message": "Hervatten"
   },
   "pauseJusqua": {
-    "message": "Paused until $time$",
+    "message": "Gepauzeerd tot $time$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -542,7 +542,7 @@
     }
   },
   "titrePauseJusqua": {
-    "message": "No Noise: paused until $time$",
+    "message": "No Noise: gepauzeerd tot $time$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -550,28 +550,28 @@
     }
   },
   "packsLabel": {
-    "message": "Add a pack:"
+    "message": "Pakket toevoegen:"
   },
   "packSocial": {
-    "message": "Social"
+    "message": "Sociaal"
   },
   "packGoogle": {
     "message": "Google"
   },
   "packShopping": {
-    "message": "Shopping"
+    "message": "Winkelen"
   },
   "packNews": {
-    "message": "News"
+    "message": "Nieuws"
   },
   "packNoteShopping": {
-    "message": "Shopping"
+    "message": "Winkelen"
   },
   "packNoteNews": {
-    "message": "News"
+    "message": "Nieuws"
   },
   "packsAdded": {
-    "message": "$count$ rule(s) added.",
+    "message": "$count$ regel(s) toegevoegd.",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -579,13 +579,13 @@
     }
   },
   "packsAlready": {
-    "message": "All rules from this pack are already present."
+    "message": "Alle regels van dit pakket zijn al aanwezig."
   },
   "optSyncSettings": {
-    "message": "Sync settings (Firefox Sync)"
+    "message": "Instellingen synchroniseren (Firefox Sync)"
   },
   "optSyncSettingsHint": {
-    "message": "Rules stay on this device; toggles follow your account"
+    "message": "Regels blijven op dit apparaat; schakelaars volgen het account"
   },
   "nouveautesTitre": {
     "message": "No Noise $version$",
@@ -596,33 +596,33 @@
     }
   },
   "nouveautesQuoiDeNeuf": {
-    "message": "What's new"
+    "message": "Wat is er nieuw"
   },
   "nouveautesDemarrer": {
-    "message": "Get started"
+    "message": "Aan de slag"
   },
   "nouveautesDemarrerTexte": {
-    "message": "Scan your history to find noisy domains, or add a ready-made rule pack."
+    "message": "Scan je geschiedenis op rumoerige domeinen, of voeg een regelpakket toe."
   },
   "nouveautesPoint1": {
-    "message": "Timed pause (5 / 15 / 60 min) from the toolbar popup."
+    "message": "Getimede pauze (5 / 15 / 60 min) vanuit de popup."
   },
   "nouveautesPoint2": {
-    "message": "Ready-made rule packs: social, Google, shopping, news."
+    "message": "Regelpakketten: sociaal, Google, winkelen, nieuws."
   },
   "nouveautesPoint3": {
-    "message": "Optional Firefox Sync for settings (rules stay local)."
+    "message": "Optionele synchronisatie van instellingen (regels blijven lokaal)."
   },
   "nouveautesPoint4": {
-    "message": "Dry-run still lets you preview deletions safely."
+    "message": "Simulatiemodus laat verwijderingen nog veilig vooraf bekijken."
   },
   "langue": {
     "message": "nl"
   },
   "saveRules": {
-    "message": "Save"
+    "message": "Opslaan"
   },
   "rulesUnsaved": {
-    "message": "Unsaved changes"
+    "message": "Niet-opgeslagen wijzigingen"
   }
 }
