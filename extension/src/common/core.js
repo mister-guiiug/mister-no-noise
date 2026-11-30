@@ -96,7 +96,7 @@
         pl: [["contains", "www.google.pl"]],
         ja: [["contains", "www.google.co.jp"]],
         ko: [["contains", "www.google.co.kr"]],
-        "zh_cn": [["contains", "www.google.com.hk"]],
+        zh_cn: [["contains", "www.google.com.hk"]],
         tr: [["contains", "www.google.com.tr"]],
         ru: [["contains", "www.google.ru"]],
         ar: [["contains", "www.google.com"]],
