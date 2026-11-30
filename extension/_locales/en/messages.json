@@ -152,7 +152,7 @@
     "message": "Periodic sweep"
   },
   "optPeriodicHint": {
-    "message": "Cleans history at regular intervals"
+    "message": "Cleans history at regular intervals, and as soon as Firefox opens"
   },
   "optInterval": {
     "message": "Interval"

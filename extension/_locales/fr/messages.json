@@ -152,7 +152,7 @@
     "message": "Balayage périodique"
   },
   "optPeriodicHint": {
-    "message": "Nettoie l'historique à intervalle régulier"
+    "message": "Nettoie l'historique à intervalle régulier, et dès l'ouverture de Firefox"
   },
   "optInterval": {
     "message": "Intervalle"

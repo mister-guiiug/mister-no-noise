@@ -62,9 +62,12 @@ votre machine.
 
 ## Fonctions
 
-- **Trois modes**, combinables : temps réel (adaptatif), balayage périodique et
-  à la demande — plus <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> et un menu
-  clic droit **« Ajouter ce site à Sans bruit »**.
+- **Trois modes**, combinables : temps réel (adaptatif), balayage périodique
+  (aussi dès l’ouverture de Firefox) et à la demande — plus
+  <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> et un menu clic droit
+  **« Ajouter ce site à Sans bruit »**.
+- **Packs régionaux** : shopping, actus et Google adaptés à la langue de
+  Firefox (fr, de, es, it…).
 - **Règles Supprimer et Conserver** — une règle Conserver protège une URL même
   si une règle Supprimer correspond (purger `google.com` mais garder
   `google.com/maps`).

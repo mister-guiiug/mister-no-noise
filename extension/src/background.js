@@ -113,6 +113,9 @@ browser.runtime.onStartup.addListener(async () => {
   registerMenuClick();
   await setupMenu();
   await afficherEtat();
+  // Firefox fermé = aucun alarm : rattraper dès la réouverture (sans attendre
+  // le prochain intervalle). Ne bloque pas l'init du badge / menu.
+  balayerSiPeriodique().catch((e) => console.error("sweep startup", e));
 });
 
 // Keep the cache in sync with storage (the UI writes the config, we write stats).
@@ -174,6 +177,13 @@ async function setupAlarm() {
     browser.alarms.create(ALARM, { periodInMinutes: m, delayInMinutes: m });
   }
 }
+
+/** Balayage si le mode périodique est armé (alarme ou démarrage navigateur). */
+async function balayerSiPeriodique() {
+  await ready;
+  if (S.estActif(cfg.settings) && cfg.settings.periodic) await sweep(false);
+}
+
 browser.alarms.onAlarm.addListener(async (a) => {
   if (a.name === ALARM_PAUSE) {
     await ready;
@@ -185,8 +195,7 @@ browser.alarms.onAlarm.addListener(async (a) => {
     return;
   }
   if (a.name !== ALARM) return;
-  await ready;
-  if (S.estActif(cfg.settings) && cfg.settings.periodic) await sweep(false);
+  await balayerSiPeriodique();
 });
 
 // Real-time cleaning ------------------------------------------------------
