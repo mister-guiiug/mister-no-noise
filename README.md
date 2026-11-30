@@ -61,9 +61,10 @@ as you browse — and never sends a byte off your machine.
 
 ## Features
 
-- **Three cleaning modes**, combinable: real-time (adaptive), periodic sweep,
-  and on demand — plus <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> and a
-  right-click **“Add this site to No Noise”** menu.
+- **Three cleaning modes**, combinable: real-time (adaptive), periodic sweep
+  (also as soon as Firefox opens), and on demand — plus
+  <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> and a right-click **“Add this
+  site to No Noise”** menu.
 - **Delete and Keep rules** — a Keep rule protects URLs even when a Delete rule
   matches (purge `google.com` but keep `google.com/maps`).
 - **Four pattern types**: Contains, Domain (subdomains included), Wildcard
