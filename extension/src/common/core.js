@@ -60,7 +60,11 @@
   const PAUSE_MAX = 24 * 60 * 60 * 1000;
   const SYNC_SETTINGS_KEY = "mnn.settings";
 
-  /** Packs de règles prêts à l'emploi (id → motifs). */
+  /**
+   * Packs de règles prêts à l'emploi.
+   * `items` = base commune ; `byLocale` enrichit selon la langue de Firefox
+   * (`getUILanguage`, ex. « de », « es »). `en` sert de secours.
+   */
   const RULE_PACKS = {
     social: {
       noteKey: "noteSocial",
@@ -79,33 +83,164 @@
       noteKey: "noteGoogle",
       items: [
         ["contains", "www.google.com"],
-        ["contains", "www.google.fr"],
         ["contains", "photos.google.com"],
         ["domain", "youtube.com"],
       ],
+      byLocale: {
+        fr: [["contains", "www.google.fr"]],
+        de: [["contains", "www.google.de"]],
+        es: [["contains", "www.google.es"]],
+        it: [["contains", "www.google.it"]],
+        nl: [["contains", "www.google.nl"]],
+        pt: [["contains", "www.google.pt"]],
+        pl: [["contains", "www.google.pl"]],
+        ja: [["contains", "www.google.co.jp"]],
+        ko: [["contains", "www.google.co.kr"]],
+        "zh_cn": [["contains", "www.google.com.hk"]],
+        tr: [["contains", "www.google.com.tr"]],
+        ru: [["contains", "www.google.ru"]],
+        ar: [["contains", "www.google.com"]],
+        hi: [["contains", "www.google.co.in"]],
+        en: [["contains", "www.google.co.uk"]],
+      },
     },
     shopping: {
       noteKey: "packNoteShopping",
       items: [
-        ["domain", "amazon.fr"],
         ["domain", "amazon.com"],
-        ["domain", "cdiscount.com"],
-        ["domain", "fnac.com"],
-        ["domain", "ebay.fr"],
-        ["domain", "leboncoin.fr"],
+        ["domain", "ebay.com"],
       ],
+      byLocale: {
+        fr: [
+          ["domain", "amazon.fr"],
+          ["domain", "cdiscount.com"],
+          ["domain", "fnac.com"],
+          ["domain", "ebay.fr"],
+          ["domain", "leboncoin.fr"],
+        ],
+        en: [
+          ["domain", "amazon.co.uk"],
+          ["domain", "ebay.co.uk"],
+          ["domain", "etsy.com"],
+        ],
+        de: [
+          ["domain", "amazon.de"],
+          ["domain", "ebay.de"],
+          ["domain", "zalando.de"],
+          ["domain", "otto.de"],
+        ],
+        es: [
+          ["domain", "amazon.es"],
+          ["domain", "ebay.es"],
+          ["domain", "elcorteingles.es"],
+          ["domain", "wallapop.com"],
+        ],
+        it: [
+          ["domain", "amazon.it"],
+          ["domain", "ebay.it"],
+          ["domain", "subito.it"],
+        ],
+        nl: [
+          ["domain", "amazon.nl"],
+          ["domain", "bol.com"],
+          ["domain", "marktplaats.nl"],
+        ],
+        pt: [
+          ["domain", "amazon.es"],
+          ["domain", "olx.pt"],
+        ],
+        pl: [
+          ["domain", "amazon.pl"],
+          ["domain", "allegro.pl"],
+          ["domain", "olx.pl"],
+        ],
+        ja: [
+          ["domain", "amazon.co.jp"],
+          ["domain", "rakuten.co.jp"],
+        ],
+        ko: [["domain", "amazon.com"]],
+        tr: [
+          ["domain", "amazon.com.tr"],
+          ["domain", "trendyol.com"],
+        ],
+        ru: [["domain", "ozon.ru"]],
+        ar: [["domain", "amazon.ae"]],
+        hi: [
+          ["domain", "amazon.in"],
+          ["domain", "flipkart.com"],
+        ],
+        zh_cn: [
+          ["domain", "amazon.cn"],
+          ["domain", "taobao.com"],
+        ],
+      },
     },
     news: {
       noteKey: "packNoteNews",
       items: [
-        ["domain", "lemonde.fr"],
-        ["domain", "lefigaro.fr"],
         ["domain", "bbc.com"],
         ["domain", "cnn.com"],
         ["domain", "nytimes.com"],
       ],
+      byLocale: {
+        fr: [
+          ["domain", "lemonde.fr"],
+          ["domain", "lefigaro.fr"],
+        ],
+        en: [
+          ["domain", "theguardian.com"],
+          ["domain", "bbc.co.uk"],
+        ],
+        de: [
+          ["domain", "spiegel.de"],
+          ["domain", "zeit.de"],
+          ["domain", "faz.net"],
+        ],
+        es: [
+          ["domain", "elpais.com"],
+          ["domain", "elmundo.es"],
+        ],
+        it: [
+          ["domain", "corriere.it"],
+          ["domain", "repubblica.it"],
+        ],
+        nl: [
+          ["domain", "nos.nl"],
+          ["domain", "nrc.nl"],
+        ],
+        pt: [["domain", "publico.pt"]],
+        pl: [["domain", "onet.pl"]],
+        ja: [
+          ["domain", "nhk.or.jp"],
+          ["domain", "asahi.com"],
+        ],
+        ko: [["domain", "chosun.com"]],
+        tr: [["domain", "hurriyet.com.tr"]],
+        ru: [["domain", "rbc.ru"]],
+        ar: [["domain", "aljazeera.net"]],
+        hi: [["domain", "ndtv.com"]],
+        zh_cn: [["domain", "bbc.com"]],
+      },
     },
   };
+
+  function localeTag(force) {
+    let raw;
+    try {
+      raw = force != null ? String(force) : browser.i18n.getUILanguage();
+    } catch (e) {
+      raw = "en";
+    }
+    raw = String(raw).toLowerCase().replace(/-/g, "_");
+    if (raw.startsWith("zh")) return "zh_cn";
+    return raw.split("_")[0];
+  }
+
+  function packItems(pack, locale) {
+    const tag = localeTag(locale);
+    const extra = (pack.byLocale && (pack.byLocale[tag] || pack.byLocale.en)) || [];
+    return [...(pack.items || []), ...extra];
+  }
 
   const DEFAULT_STATS = { totalDeleted: 0, lastRun: null, lastRunDeleted: 0, log: [] };
 
@@ -440,13 +575,13 @@
   }
 
   /** Règles d'un pack, sans doublon exact (type+value+kind) déjà présent. */
-  function rulesFromPack(packId, existing) {
+  function rulesFromPack(packId, existing, locale) {
     const pack = RULE_PACKS[packId];
     if (!pack) return [];
     const note = t(pack.noteKey) || packId;
     const have = new Set((existing || []).map((r) => r.kind + "|" + r.type + "|" + r.value.toLowerCase()));
     const out = [];
-    for (const [type, value] of pack.items) {
+    for (const [type, value] of packItems(pack, locale)) {
       const key = "block|" + type + "|" + String(value).toLowerCase();
       if (have.has(key)) continue;
       have.add(key);

@@ -65,6 +65,8 @@ as you browse — and never sends a byte off your machine.
   (also as soon as Firefox opens), and on demand — plus
   <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> and a right-click **“Add this
   site to No Noise”** menu.
+- **Regional packs**: shopping, news and Google tailored to the Firefox UI
+  language (fr, de, es, it…).
 - **Delete and Keep rules** — a Keep rule protects URLs even when a Delete rule
   matches (purge `google.com` but keep `google.com/maps`).
 - **Four pattern types**: Contains, Domain (subdomains included), Wildcard

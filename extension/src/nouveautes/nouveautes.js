@@ -16,6 +16,14 @@
     ul.appendChild(li);
   }
 
+  // Un seul onboarding : cette page suffit à l'install. La bannière options
+  // (mnn.firstRun) ne reste que si l'onglet nouveautés n'a jamais pu s'ouvrir.
+  try {
+    await browser.storage.local.remove(["mnn.firstRun", "shc.firstRun"]);
+  } catch (e) {
+    /* */
+  }
+
   document.getElementById("ouvrir").addEventListener("click", () => {
     browser.runtime.openOptionsPage();
   });

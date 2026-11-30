@@ -179,3 +179,13 @@ test("rulesFromPack skips duplicates already present", () => {
   assert.ok(added.every((r) => r.value !== "facebook.com"));
   assert.ok(added.some((r) => r.value === "instagram.com"));
 });
+
+test("rulesFromPack adds locale shopping and google hosts", () => {
+  const de = S.rulesFromPack("shopping", [], "de");
+  assert.ok(de.some((r) => r.value === "amazon.de"));
+  assert.ok(de.some((r) => r.value === "zalando.de"));
+  const googleEs = S.rulesFromPack("google", [], "es");
+  assert.ok(googleEs.some((r) => r.value === "www.google.es"));
+  const newsFr = S.rulesFromPack("news", [], "fr");
+  assert.ok(newsFr.some((r) => r.value === "lemonde.fr"));
+});
