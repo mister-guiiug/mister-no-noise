@@ -368,7 +368,22 @@ function makeToken() {
 
 // Full sweep (manual / periodic / preview). A preview returns a token; the
 // matching cleanNow reuses its match list instead of re-scanning everything.
-async function sweep(dryRun, token) {
+// Un seul balayage réel à la fois : celui de onStartup et une alarme en retard
+// (Chromium la garde au redémarrage), ou un « Nettoyer maintenant » pendant le
+// balayage périodique, supprimeraient les mêmes URL et les compteraient deux
+// fois. Une demande qui arrive pendant un balayage en partage le résultat.
+let sweepEnCours = null;
+function sweep(dryRun, token) {
+  if (dryRun) return balayer(true, token);
+  if (!sweepEnCours) {
+    sweepEnCours = balayer(false, token).finally(() => {
+      sweepEnCours = null;
+    });
+  }
+  return sweepEnCours;
+}
+
+async function balayer(dryRun, token) {
   await ready;
   if (dryRun) {
     const { matches, scanned, truncated } = await scanMatches();

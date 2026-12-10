@@ -15,12 +15,17 @@ const SRC = path.join(__dirname, "..", "extension", "src");
 const code = (f) => fs.readFileSync(path.join(SRC, f), "utf8");
 const FICHIERS = ["common/core.js", "background.js"].map((f) => [f, code(f)]);
 
-const evt = () => ({ addListener() {}, removeListener() {} });
+/** Événement factice qui garde ses écouteurs pour pouvoir les déclencher. */
+const evt = () => {
+  const ls = [];
+  return { ls, addListener: (f) => ls.push(f), removeListener() {} };
+};
+const tick = () => new Promise((r) => setImmediate(r));
 
 /** Navigateur factice dont l'état (stockage, alarmes, horloge) survit aux réveils. */
-function navigateur(settings) {
-  const etat = { now: 1_000_000_000_000, alarms: new Map(), local: {} };
-  etat.local["mnn.config"] = { settings: Object.assign({ enabled: true, periodic: true }, settings), rules: [] };
+function navigateur(settings, rules = []) {
+  const etat = { now: 1_000_000_000_000, alarms: new Map(), local: {}, historique: new Set(), suppressions: 0 };
+  etat.local["mnn.config"] = { settings: Object.assign({ enabled: true, periodic: true }, settings), rules };
   const zone = (store) => ({
     async get(keys) {
       const ks = keys == null ? Object.keys(store) : [].concat(keys);
@@ -38,7 +43,19 @@ function navigateur(settings) {
     runtime: { onInstalled: evt(), onStartup: evt(), onMessage: evt(), getURL: (u) => u, sendMessage: async () => {} },
     storage: { local: zone(etat.local), onChanged: evt() },
     permissions: { contains: async () => false, onAdded: evt(), onRemoved: evt() },
-    history: { onVisited: evt(), search: async () => [], deleteUrl: async () => {} },
+    history: {
+      onVisited: evt(),
+      async search({ startTime, endTime }) {
+        await tick(); // un vrai parcours d'historique prend du temps
+        const dans = startTime <= etat.now && etat.now <= endTime;
+        return dans ? [...etat.historique].map((url) => ({ url, lastVisitTime: etat.now })) : [];
+      },
+      async deleteUrl({ url }) {
+        await tick();
+        etat.suppressions++;
+        etat.historique.delete(url); // supprimer une URL déjà absente réussit aussi
+      },
+    },
     contextMenus: { onClicked: evt(), removeAll: async () => {}, create() {} },
     commands: { onCommand: evt() },
     action: { setBadgeBackgroundColor: async () => {}, setBadgeText: async () => {}, setTitle: async () => {} },
@@ -66,7 +83,11 @@ async function reveiller({ etat, browser }) {
   vm.createContext(ctx);
   for (const [f, src] of FICHIERS) vm.runInContext(src, ctx, { filename: f });
   // init() est asynchrone : laisser ses promesses se résoudre.
-  for (let i = 0; i < 50; i++) await new Promise((r) => setImmediate(r));
+  await laisserFiler();
+}
+
+async function laisserFiler(n = 50) {
+  for (let i = 0; i < n; i++) await tick();
 }
 
 function horloge(etat) {
@@ -118,4 +139,21 @@ test("le mode périodique coupé supprime l'alarme", async () => {
   nav.etat.local["mnn.config"].settings.periodic = false;
   await reveiller(nav);
   assert.equal(nav.etat.alarms.has("mnn-sweep"), false);
+});
+
+test("un balayage demandé pendant un autre ne compte pas deux fois", async () => {
+  // Chromium : l'alarme en retard survit au redémarrage et sonne en même
+  // temps que le balayage de onStartup.
+  const regle = { id: "r1", enabled: true, kind: "block", type: "domain", value: "bruit.test", mode: "both" };
+  const nav = navigateur({ intervalMinutes: 30 }, [regle]);
+  for (let i = 0; i < 3; i++) nav.etat.historique.add(`https://bruit.test/${i}`);
+  await reveiller(nav);
+  const { browser } = nav;
+  const alarme = { name: "mnn-sweep", scheduledTime: nav.etat.now - 1, periodInMinutes: 30 };
+  browser.runtime.onStartup.ls.forEach((f) => f());
+  browser.alarms.onAlarm.ls.forEach((f) => f(alarme));
+  await laisserFiler(2000); // le parcours remonte l'historique par fenêtres de 90 jours
+  assert.equal(nav.etat.historique.size, 0, "historique nettoyé");
+  assert.equal(nav.etat.suppressions, 3, "chaque URL supprimée une seule fois");
+  assert.equal(nav.etat.local["mnn.stats"].totalDeleted, 3);
 });
