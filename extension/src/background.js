@@ -169,13 +169,22 @@ async function refreshNotifPerm() {
 }
 
 // Periodic sweep ----------------------------------------------------------
+// init() repasse ici à chaque réveil de l'event page (Firefox) ou du service
+// worker (Chromium) — donc à chaque page visitée après ~30 s d'inactivité.
+// Recréer l'alarme repousserait son échéance d'un intervalle entier à chaque
+// fois, et elle ne sonnerait jamais tant qu'on navigue : garder celle qui est
+// déjà armée au bon intervalle.
 async function setupAlarm() {
   await browser.alarms.clear("shc-sweep").catch(() => {}); // clé avant 1.4.0
-  await browser.alarms.clear(ALARM);
-  if (S.estActif(cfg.settings) && cfg.settings.periodic) {
-    const m = Math.max(1, cfg.settings.intervalMinutes || 30);
-    browser.alarms.create(ALARM, { periodInMinutes: m, delayInMinutes: m });
+  if (!(S.estActif(cfg.settings) && cfg.settings.periodic)) {
+    await browser.alarms.clear(ALARM);
+    return;
   }
+  const m = Math.max(1, cfg.settings.intervalMinutes || 30);
+  const existante = await browser.alarms.get(ALARM).catch(() => null);
+  if (existante && existante.periodInMinutes === m) return;
+  await browser.alarms.clear(ALARM);
+  browser.alarms.create(ALARM, { periodInMinutes: m, delayInMinutes: m });
 }
 
 /** Balayage si le mode périodique est armé (alarme ou démarrage navigateur). */
@@ -359,7 +368,22 @@ function makeToken() {
 
 // Full sweep (manual / periodic / preview). A preview returns a token; the
 // matching cleanNow reuses its match list instead of re-scanning everything.
-async function sweep(dryRun, token) {
+// Un seul balayage réel à la fois : celui de onStartup et une alarme en retard
+// (Chromium la garde au redémarrage), ou un « Nettoyer maintenant » pendant le
+// balayage périodique, supprimeraient les mêmes URL et les compteraient deux
+// fois. Une demande qui arrive pendant un balayage en partage le résultat.
+let sweepEnCours = null;
+function sweep(dryRun, token) {
+  if (dryRun) return balayer(true, token);
+  if (!sweepEnCours) {
+    sweepEnCours = balayer(false, token).finally(() => {
+      sweepEnCours = null;
+    });
+  }
+  return sweepEnCours;
+}
+
+async function balayer(dryRun, token) {
   await ready;
   if (dryRun) {
     const { matches, scanned, truncated } = await scanMatches();
