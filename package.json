@@ -23,13 +23,13 @@
   "devDependencies": {
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
-    "playwright-core": "^1.66.0",
-    "prettier": "^3.10.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
     "web-ext": "^10.10.0"
   },
   "overrides": {
     "multimatch": {
-      "minimatch": "^11.0.13"
+      "minimatch": "^11.0.19"
     }
   }
 }
