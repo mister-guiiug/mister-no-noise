@@ -22,14 +22,14 @@
   },
   "devDependencies": {
     "eslint": "^10.17.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "playwright-core": "^1.66.1",
     "prettier": "^3.10.3",
     "web-ext": "^10.10.0"
   },
   "overrides": {
     "multimatch": {
-      "minimatch": "^11.0.19"
+      "minimatch": "^11.0.27"
     }
   }
 }
